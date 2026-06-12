@@ -17,34 +17,13 @@ import type { User } from "../../types/User";
 function Dashboard() {
    const [usersList, setUsersList] = useState(users);
    const [open, setOpen] = useState(false);
-   const [editingUser, setEditingUser] =useState(null);
+   const [editingUser, setEditingUser] = useState<User | null>(null);
    const [formData, setFormData] = useState({
     name: "",
     email: "",
     role: "",
   });
-  const handleAddUser = () => {
-  const newUser = {
-    id: Date.now(),
-    name: formData.name,
-    email: formData.email,
-    role: formData.role,
-  };
-
-  setUsersList([
-    ...usersList,
-    newUser,
-  ]);
-
-  setFormData({
-    name: "",
-    email: "",
-    role: "",
-  });
-
-  setOpen(false);
-
-};
+ 
 
 const handleSaveUser = () => {
   if (editingUser) {
@@ -52,7 +31,7 @@ const handleSaveUser = () => {
 
     setUsersList(
       usersList.map((user) =>
-        user.id === editingUser.id
+        user.id === editingUser?.id
           ? {
               ...user,
               name: formData.name,
